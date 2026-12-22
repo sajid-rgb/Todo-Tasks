@@ -1,9 +1,12 @@
 import { API_URL } from './constants';
 
+// Calls the Express API. Used from Server Components and Server Actions,
+// so these requests go from the Next.js server, not from the browser.
 async function request(path, options = {}) {
   let res;
   try {
     res = await fetch(`${API_URL}${path}`, {
+      cache: 'no-store',
       ...options,
       headers: { 'Content-Type': 'application/json', ...options.headers },
     });

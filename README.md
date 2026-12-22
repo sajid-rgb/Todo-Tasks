@@ -22,13 +22,21 @@ server/
   test/api.test.js
 
 client/
-  app/                           Next.js routes: layout, page, global styles
-  components/                    TaskForm, TaskFilters, TaskList, TaskItem, ErrorAlert
-  hooks/useTasks.js              loads tasks and runs add / toggle / delete
-  lib/api.js                     fetch calls to the Express API
+  app/page.js                    Server Component: fetches tasks on the server (filter from ?status=)
+  app/actions.js                 Server Actions: create, change status, delete
+  app/layout.js, globals.css
+  components/
+    TaskList.js, TaskItem.js     Server Components
+    TaskFilters.js               Server Component (links to /, /?status=todo, /?status=done)
+    TaskForm.js                  Client Component (live validation, calls createTaskAction)
+    TaskActions.js               Client Component (done/todo + delete buttons)
+    ErrorAlert.js                Client Component (dismissible error)
+  lib/api.js                     fetch calls to the Express API (run on the Next.js server)
   lib/validation.js              form validation
   lib/constants.js               API URL, priorities, filters
 ```
+
+The browser never calls Express directly: the Next.js server does, in `page.js` and `actions.js`.
 
 ## Run
 
@@ -44,7 +52,7 @@ Then open http://localhost:3000.
 
 Settings you can change with environment variables:
 - Server: `PORT` (default `4000`), `CLIENT_ORIGIN`, the origin CORS allows (default `http://localhost:3000`)
-- Client: `NEXT_PUBLIC_API_URL` (default `http://localhost:4000`, see `client/.env.local.example`)
+- Client: `API_URL` (default `http://localhost:4000`), the Express URL the Next.js server calls
 
 Tasks are kept in memory, so they are cleared when the server restarts.
 

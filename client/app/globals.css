@@ -129,10 +129,29 @@ select[aria-invalid='true'] {
   gap: 6px;
   margin-bottom: 12px;
 }
-.filters button.active {
+.filter {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+.filter:hover {
+  background: #f3f4f6;
+}
+.filter.active {
   background: #1f2328;
   border-color: #1f2328;
   color: #fff;
+}
+
+.actions-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .list {

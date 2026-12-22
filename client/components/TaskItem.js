@@ -1,4 +1,7 @@
-export default function TaskItem({ task, onToggle, onDelete }) {
+import TaskActions from './TaskActions';
+
+// Server Component: renders one task. Only the buttons are a Client Component.
+export default function TaskItem({ task }) {
   const done = task.status === 'done';
   return (
     <li className={`card task ${task.status}`}>
@@ -7,17 +10,12 @@ export default function TaskItem({ task, onToggle, onDelete }) {
         <div className="meta">
           <span className={`badge priority-${task.priority}`}>{task.priority}</span>
           <span className={`badge status-${task.status}`}>{done ? 'Done' : 'To do'}</span>
-          <span className="muted">{new Date(task.created_at).toLocaleString()}</span>
+          <time className="muted" dateTime={task.created_at}>
+            {new Date(task.created_at).toLocaleString()}
+          </time>
         </div>
       </div>
-      <div className="actions">
-        <button type="button" onClick={() => onToggle(task)}>
-          {done ? 'Mark as to do' : 'Mark as done'}
-        </button>
-        <button type="button" className="danger" onClick={() => onDelete(task)}>
-          Delete
-        </button>
-      </div>
+      <TaskActions task={task} />
     </li>
   );
 }
